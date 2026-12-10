@@ -3,37 +3,65 @@
 **Parámetros opcionales y valores por defecto en funciones de TypeScript**
 
 ## Ejercicio 1. Saludo para estudiantes
-La plataforma académica de la universidad necesita generar saludos personalizados. Cree
-una función que reciba obligatoriamente el nombre de un estudiante y permita proporcionar
-su apellido de manera opcional.
-Si se recibe el apellido, el saludo deberá mostrar el nombre completo. Si no se recibe,
-deberá utilizar solamente el nombre.
-Pruebe la función con un estudiante cuyo apellido sea conocido y con otro del que
-solamente se tenga el nombre.
+function saludarEstudiante(nombre: string, apellido?: string): string {
+  const nombreCompleto = apellido ? `${nombre} ${apellido}` : nombre;
+  return `¡Hola, ${nombreCompleto}! Bienvenido a la plataforma académica.`;
+}
+
+// Prueba con apellido conocido
+const saludoConApellido = saludarEstudiante("Diego", "Pineda");
+// Prueba solamente con el nombre
+const saludoSoloNombre = saludarEstudiante("Lucía");
+
+console.log(saludoConApellido);
+console.log(saludoSoloNombre);
 
 ## Ejercicio 2. Descuento predeterminado
-Una librería de San Miguel aplica normalmente un descuento del 10 % a sus promociones.
-Cree una función que reciba el precio de una compra y un porcentaje de descuento.
-El porcentaje deberá tener un valor por defecto del 10 %, pero la función también deberá
-permitir aplicar un porcentaje diferente cuando la promoción lo requiera.
-Realice una prueba utilizando el descuento predeterminado y otra proporcionando un
-porcentaje distinto.
+function calcularPrecioConDescuento(
+  precioCompra: number,
+  porcentajeDescuento: number = 10
+): number {
+  const descuento = precioCompra * (porcentajeDescuento / 100);
+  return precioCompra - descuento;
+}
+
+// Prueba con el descuento predeterminado (10%)
+const totalPredeterminado = calcularPrecioConDescuento(40);
+console.log(`Total con descuento predeterminado (10%): $${totalPredeterminado.toFixed(2)}`);
+
+// Prueba con un porcentaje distinto (25%)
+const totalPromocion = calcularPrecioConDescuento(40, 25);
+console.log(`Total con descuento especial (25%): $${totalPromocion.toFixed(2)}`);
 
 ## Ejercicio 3. Registro de estudiante
-El sistema de nuevo ingreso debe generar un mensaje con el nombre y la carrera
-seleccionada por cada estudiante. Debido a que la mayoría pertenece a Ingeniería en
-Desarrollo de Software, esa carrera deberá asignarse como valor por defecto.
-La función debe permitir registrar estudiantes de otras carreras cuando se proporcione un
-valor diferente.
-Realice al menos dos pruebas que permitan observar ambos comportamientos.
+function registrarEstudiante(
+  nombre: string,
+  carrera: string = "Ingeniería en Desarrollo de Software"
+): string {
+  return `Estudiante registrado: ${nombre} | Carrera: ${carrera}.`;
+}
+
+// Prueba usando la carrera por defecto
+console.log(registrarEstudiante("Mateo Rivas"));
+
+// Prueba indicando otra carrera
+console.log(registrarEstudiante("Camila Ventura", "Licenciatura en Administración de Empresas"));
 
 ## Ejercicio 4. Precio final con impuesto opcional
-Un pequeño negocio necesita calcular el precio final de sus productos. Cree una función
-que reciba obligatoriamente el precio base y permita recibir opcionalmente un porcentaje de
-impuesto.
-Si se proporciona el impuesto, deberá calcularse y sumarse al precio. Si se omite, el precio
-final deberá permanecer igual al precio base.
-Muestre los resultados con dos cifras decimales.
+function calcularPrecioFinal(precioBase: number, porcentajeImpuesto?: number): string {
+  const precioFinal =
+    porcentajeImpuesto !== undefined
+      ? precioBase + precioBase * (porcentajeImpuesto / 100)
+      : precioBase;
+
+  return `$${precioFinal.toFixed(2)}`;
+}
+
+// Prueba omitiendo el impuesto
+console.log(`Precio final sin impuesto adicional: ${calcularPrecioFinal(25)}`);
+
+// Prueba con impuesto (por ejemplo, 13%)
+console.log(`Precio final con 13% de impuesto: ${calcularPrecioFinal(25, 13)}`);
 
 ## Ejercicio 5. Configuración de una búsqueda
 Una aplicación de consulta de cursos muestra normalmente cinco resultados por búsqueda.
