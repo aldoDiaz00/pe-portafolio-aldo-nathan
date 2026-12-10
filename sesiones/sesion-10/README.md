@@ -3,41 +3,67 @@
 **Modularización y declaración de funciones tradicionales y flecha**
 
 ## Ejercicio 1. Cálculo del área de un espacio
-Una empresa de San Miguel necesita calcular el área de diferentes espacios antes de instalar
-piso cerámico. Cree una función tradicional llamada calcularAreaRectangulo que reciba el
-largo y el ancho del espacio como números y retorne el área calculada.
-Pruebe la función con al menos dos espacios de dimensiones diferentes y presente los
-resultados mediante mensajes comprensibles.
+function calcularAreaRectangulo(largo: number, ancho: number): number {
+  return largo * ancho;
+}
+
+// Pruebas con dos espacios diferentes
+const areaSala = calcularAreaRectangulo(6, 4.5);
+const areaPatio = calcularAreaRectangulo(8, 5);
+
+console.log(`El área de la sala para piso cerámico es de ${areaSala} m².`);
+console.log(`El área del patio para piso cerámico es de ${areaPatio} m².`);
 
 ## Ejercicio 2. Verificación de números pares
-En una actividad académica, los estudiantes con número de lista par formarán un equipo y
-los estudiantes con número impar formarán otro. Cree una función flecha llamada
-esNumeroPar que reciba un número y retorne un valor booleano.
-Pruebe la función con diferentes números y muestre un mensaje que indique si cada número
-evaluado es par o impar.
+const esNumeroPar = (numero: number): boolean => {
+  return numero % 2 === 0;
+};
+
+// Pruebas con diferentes números de lista
+const numerosPrueba: number[] = [1, 4, 7, 12, 19];
+
+for (const num of numerosPrueba) {
+  const esPar = esNumeroPar(num);
+  const equipo = esPar ? "par (Equipo Par)" : "impar (Equipo Impar)";
+  console.log(`El número de lista ${num} es ${equipo}.`);
+}
 
 ## Ejercicio 3. Eliminación de código repetido
-Un programa muestra tres mensajes de bienvenida para diferentes participantes de un
-evento universitario. Actualmente, el saludo completo se escribe nuevamente para cada
-participante.
-Analice el bloque repetido y conviértalo en una función reutilizable que reciba el nombre
-del participante. Llame a la función tres veces utilizando nombres diferentes.
-El resultado deberá incluir:
-• Un encabezado de bienvenida.
-• El nombre del participante.
-• Un mensaje de agradecimiento por asistir.
-## Ejercicio 4. Saludo personalizado
-Cree una función que reciba el nombre de una persona y retorne un saludo formateado. El
-mensaje deberá incluir el nombre recibido y una bienvenida a la Universidad de Oriente.
-Guarde el valor retornado por la función en una variable y después muéstrelo en la consola.
-Pruebe la función con al menos dos nombres.
+function mostrarBienvenidaParticipante(nombre: string): void {
+  console.log("=== BIENVENIDOS AL EVENTO UNIVERSITARIO ===");
+  console.log(`Participante: ${nombre}`);
+  console.log("¡Gracias por asistir y acompañarnos hoy!\n");
+}
+
+// Llamadas a la función con tres nombres diferentes
+mostrarBienvenidaParticipante("Sofía Mejía");
+mostrarBienvenidaParticipante("Carlos Hernández");
+mostrarBienvenidaParticipante("Valeria Castro");
+
+##4
+function crearSaludoPersonalizado(nombre: string): string {
+  return `Hola ${nombre}, te damos la más cordial bienvenida a la Universidad de Oriente.`;
+}
+
+// Pruebas guardando el retorno en variables
+const saludo1: string = crearSaludoPersonalizado("Andrés Flores");
+const saludo2: string = crearSaludoPersonalizado("Mariana López");
+
+console.log(saludo1);
+console.log(saludo2);
 
 ## Ejercicio 5. Función sin valor de retorno
-Una aplicación necesita mostrar un aviso antes de iniciar el registro de datos. Cree una
-función llamada mostrarInstrucciones que no reciba parámetros y que únicamente imprima
-las indicaciones en la consola.
-La función deberá utilizar el tipo de retorno void. Llámela antes de mostrar cualquier otro
-contenido del programa.
+function mostrarInstrucciones(): void {
+  console.log("=== AVISO IMPORTANTE: REGISTRO DE DATOS ===");
+  console.log("1. Verifique que todos los campos obligatorios estén completos.");
+  console.log("2. Ingrese valores numéricos válidos en cantidades y montos.");
+  console.log("3. Revise la información antes de confirmar el registro.\n");
+}
+
+// Se llama antes de mostrar cualquier otro contenido del programa
+mostrarInstrucciones();
+
+console.log("Iniciando módulo de registro...");
 
 ## Ejercicio 6. Refactorización del registro de ventas
 Retome el programa de registro de ventas desarrollado en la sesión anterior. Organice el
